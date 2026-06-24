@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>半年集训营顾问销售工具</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d7dee8;
+      --paper: #ffffff;
+      --bg: #f4f7fa;
+      --blue: #1769e0;
+      --green: #138a59;
+      --amber: #c56b09;
+      --rose: #cf3651;
+      --cyan: #087f8c;
+      --soft-blue: #edf5ff;
+      --soft-green: #eaf8f1;
+      --soft-amber: #fff5e8;
+      --soft-rose: #fff0f3;
+      --soft-cyan: #eaf8fa;
+      --shadow: 0 18px 50px rgba(23, 32, 51, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(215, 222, 232, .9);
+      background: rgba(244, 247, 250, .92);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--ink);
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { padding: 8px 10px; border-radius: 6px; color: #475467; font-size: 14px; }
+    .nav-links a:hover { color: var(--ink); background: #e8edf3; }
+    .hero {
+      max-width: 1220px;
+      min-height: 600px;
+      margin: 0 auto;
+      padding: 50px 20px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr);
+      align-items: center;
+      gap: 38px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: #475467;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    h1 {
+      margin: 18px 0 16px;
+      max-width: 720px;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: #475467;
+      font-size: 18px;
+      line-height: 1.85;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .btn {
+      min-height: 44px;
+      padding: 10px 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .btn.primary { color: #fff; border-color: var(--ink); background: var(--ink); }
+    .hero-visual {
+      position: relative;
+      min-height: 440px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .hero-visual img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; opacity: .22; }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .hero-overlay small { color: rgba(255,255,255,.65); font-weight: 800; }
+    .hero-overlay h2 { max-width: 390px; margin: 12px 0; font-size: 34px; line-height: 1.15; }
+    .hero-overlay p { max-width: 400px; margin: 0; color: rgba(255,255,255,.76); line-height: 1.75; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-pills span { padding: 7px 9px; border: 1px solid rgba(255,255,255,.24); border-radius: 6px; background: rgba(255,255,255,.08); font-size: 13px; }
+    section { padding: 44px 20px; }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .section-head {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    h2 { margin: 0; font-size: clamp(26px, 3vw, 40px); line-height: 1.16; }
+    .section-note { max-width: 600px; margin: 0; color: var(--muted); line-height: 1.75; }
+    .total-board {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+      gap: 16px;
+    }
+    .total-message {
+      min-height: 390px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .total-message small { color: #9bc3ff; font-weight: 900; }
+    .total-message h3 { margin: 12px 0 16px; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.13; }
+    .total-message p { margin: 0; color: rgba(255,255,255,.76); font-size: 17px; line-height: 1.8; }
+    .total-quote { margin-top: 20px; padding: 14px 15px; border-left: 4px solid #f4b942; background: rgba(255,255,255,.08); line-height: 1.78; font-weight: 750; }
+    .pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pillar {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .pillar:last-child { grid-column: 1 / -1; }
+    .pillar b { display: block; margin-bottom: 8px; font-size: 18px; }
+    .pillar span { color: var(--muted); line-height: 1.65; }
+    .pillar em { display: block; margin-bottom: 10px; color: var(--blue); font-style: normal; font-size: 12px; font-weight: 900; }
+    .foundation {
+      margin-top: 14px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      border: 1px solid #b9c8dc;
+      border-radius: 8px;
+      background: #edf3fa;
+    }
+    .foundation strong { color: var(--blue); }
+    .foundation span { color: #475467; line-height: 1.65; }
+    .report-summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .report-stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .report-stat b { display: block; margin-bottom: 7px; color: var(--blue); font-size: 28px; }
+    .report-stat span { color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .reading-rule {
+      margin-top: 14px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 15px;
+      border: 1px solid #f0c77a;
+      border-radius: 8px;
+      background: var(--soft-amber);
+    }
+    .reading-rule strong { color: #8a4b08; }
+    .reading-rule span { color: #694d2b; line-height: 1.65; }
+    .table-shell { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { padding: 15px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.6; }
+    th { color: #475467; background: #f8fafc; font-size: 13px; }
+    td:first-child { width: 15%; font-weight: 900; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .tag { display: inline-block; padding: 4px 7px; border-radius: 5px; background: var(--soft-blue); color: var(--blue); font-size: 12px; font-weight: 850; }
+    .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .flow-step {
+      position: relative;
+      min-height: 180px;
+      padding: 18px 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .flow-step::after {
+      content: "›";
+      position: absolute;
+      top: 70px;
+      right: -9px;
+      z-index: 2;
+      color: #98a2b3;
+      font-size: 25px;
+      font-weight: 900;
+    }
+    .flow-step:last-child::after { display: none; }
+    .flow-step small { color: var(--blue); font-weight: 900; }
+    .flow-step strong { display: block; margin: 11px 0 8px; }
+    .flow-step span { color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .usage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .usage {
+      padding: 17px;
+      border-left: 4px solid var(--blue);
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(23,32,51,.05);
+    }
+    .usage strong { display: block; margin-bottom: 6px; }
+    .usage span { color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .module-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .module-tabs { position: sticky; top: 72px; display: grid; gap: 7px; }
+    .module-tab {
+      width: 100%;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: #475467;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 800;
+    }
+    .module-tab.active { color: #fff; border-color: var(--ink); background: var(--ink); }
+    .module-tab small { opacity: .68; }
+    .module-panel { min-height: 620px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: var(--shadow); }
+    .module-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
+    .module-top h3 { margin: 9px 0 10px; font-size: 31px; }
+    .module-summary { max-width: 720px; margin: 0; color: var(--muted); line-height: 1.75; }
+    .module-talk { margin: 20px 0; padding: 18px; border-left: 5px solid var(--blue); background: var(--soft-blue); line-height: 1.85; white-space: pre-line; }
+    .detail-title { margin: 24px 0 10px; font-size: 15px; }
+    .detail-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .detail {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fbfcfe;
+    }
+    .detail strong { display: block; margin-bottom: 6px; }
+    .detail span { color: var(--muted); line-height: 1.62; font-size: 14px; }
+    .proof-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .proof {
+      padding: 15px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .proof b { display: block; margin-bottom: 5px; color: #a9caff; font-size: 20px; }
+    .proof span { color: rgba(255,255,255,.72); line-height: 1.55; font-size: 13px; }
+    .objection-table td:first-child { width: 17%; }
+    .objection-table td:nth-child(2) { width: 25%; }
+    .priority-banner {
+      margin-bottom: 14px;
+      padding: 18px;
+      border-left: 6px solid var(--rose);
+      border-radius: 7px;
+      background: var(--soft-rose);
+      color: #712438;
+      line-height: 1.75;
+    }
+    .priority-banner strong { color: #9f1239; }
+    .evidence-library { display: grid; gap: 12px; }
+    .evidence-group {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .evidence-group summary {
+      padding: 17px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 900;
+    }
+    .evidence-group summary::-webkit-details-marker { display: none; }
+    .evidence-group summary::after { content: "+"; color: var(--blue); font-size: 22px; }
+    .evidence-group[open] summary::after { content: "−"; }
+    .evidence-group summary span { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .evidence-content { padding: 0 18px 18px; }
+    .evidence-content table { min-width: 960px; }
+    .evidence-content td:first-child { width: 15%; }
+    .key-label {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: #fff;
+      background: var(--rose);
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .data-note {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .script-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; align-items: start; }
+    .script-tabs { position: sticky; top: 72px; display: grid; gap: 7px; }
+    .script-tab {
+      padding: 12px 13px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: #475467;
+      text-align: left;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .script-tab.active { color: #fff; border-color: var(--blue); background: var(--blue); }
+    .script-card { min-height: 400px; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: var(--shadow); }
+    .script-card h3 { margin: 0 0 7px; font-size: 28px; }
+    .purpose { margin: 0; color: var(--muted); line-height: 1.65; }
+    .quote { margin: 22px 0; padding: 20px; border-left: 5px solid var(--amber); background: var(--soft-amber); line-height: 1.95; white-space: pre-line; }
+    .copy-row { display: flex; gap: 9px; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      padding: 12px 14px;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: .2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer { padding: 26px 20px 44px; color: var(--muted); text-align: center; line-height: 1.7; }
+    @media (max-width: 1050px) {
+      .hero, .total-board, .module-layout, .script-layout { grid-template-columns: 1fr; }
+      .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { min-height: 0; }
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow-step:nth-child(3)::after { display: none; }
+      .module-tabs, .script-tabs { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hero { padding: 30px 16px 22px; }
+      .lead { font-size: 16px; }
+      .hero-visual, .hero-visual img { min-height: 380px; }
+      section { padding: 34px 16px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .pillar-grid, .flow, .usage-grid, .detail-list, .proof-row, .module-tabs, .script-tabs, .report-summary { grid-template-columns: 1fr; }
+      .pillar:last-child { grid-column: auto; }
+      .flow-step::after { display: none; }
+      .foundation, .module-top, .reading-rule { grid-template-columns: 1fr; }
+      .module-panel, .script-card { padding: 17px; }
+      .module-top .btn, .copy-row .btn, .hero-actions .btn { width: 100%; }
+      .copy-row { flex-direction: column; }
+      h1 { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="brand-mark">研</span><span>半年集训营顾问工具</span></a>
+      <div class="nav-links">
+        <a href="#flow">接待流程</a>
+        <a href="#modules">卖点话术</a>
+        <a href="#evidence">产品资料</a>
+        <a href="#objections">异议处理</a>
+        <a href="#scripts">成交话术</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">半年集训营 · 顾问销售工具</span>
+        <h1>先判断客户顾虑，再讲对应卖点。</h1>
+        <p class="lead">面谈、电话、微信都按同一套流程使用。先问清孩子情况，再从目标、教学、管理、测评、环境中选择重点内容，最后处理异议并推进报名。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#flow">开始接待</a>
+          <a class="btn" href="#modules">查卖点话术</a>
+          <a class="btn" href="#objections">处理客户异议</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="integrated-visual.png" alt="半年集训营顾问销售工具">
+        <div class="hero-overlay">
+          <div>
+            <small>半年集训营统一口径</small>
+            <h2>不是多卖几节课，而是交付一套半年备考保障系统。</h2>
+            <p>帮孩子选对目标、提高学习效率、稳定执行节奏、及时发现问题，并保障长期备考状态。</p>
+          </div>
+          <div class="hero-pills"><span>目标规划</span><span>教学提分</span><span>执行管理</span><span>测评反馈</span><span>环境状态</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>顾问先记住这一个总口径</h2>
+          <p class="section-note">第一次介绍不要直接堆卖点，先让客户理解集训营解决的是整个备考过程中的问题。</p>
+        </div>
+        <div class="total-board">
+          <article class="total-message">
+            <div>
+              <small>开场总话术</small>
+              <h3>把“选对方向、学会知识、坚持执行、及时纠偏、稳定状态”一起管起来。</h3>
+              <p>半年集训营的价值不是单点课程，而是减少备考过程中的五类失控风险。</p>
+            </div>
+            <div class="total-quote">统一开场：家长，我们不是简单给孩子增加课程，而是把目标、教学、执行、反馈和状态做成一套完整保障。孩子每个阶段该做什么、做得怎么样、哪里需要调整，都有人负责。</div>
+          </article>
+          <div class="pillar-grid">
+            <article class="pillar"><em>01 · 学什么、冲哪里</em><b>目标规划</b><span>择校择专、目标分数、专业课匹配与进度规划。</span></article>
+            <article class="pillar"><em>02 · 怎样真正提分</em><b>教学提分</b><span>师资、四轮复习、七步教学与精选资料。</span></article>
+            <article class="pillar"><em>03 · 能否持续做到</em><b>执行管理</b><span>时间、场景、作息、手机和多角色服务管理。</span></article>
+            <article class="pillar"><em>04 · 学得怎么样</em><b>测评反馈</b><span>分层测评、日常检测、阶段纠偏与家校数据反馈。</span></article>
+            <article class="pillar"><em>05 · 状态能否稳定</em><b>环境状态</b><span>住学一体、生活保障与双人间专注价值。</span></article>
+          </div>
+        </div>
+        <div class="foundation"><strong>品牌信任</strong><span>1993 年以来的大学生服务沉淀、出版教研、高校合作与标准化运营，帮助家长判断机构是否正规、稳定、可靠。</span></div>
+      </div>
+    </section>
+
+    <section id="map">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>客户问什么，就讲哪一块</h2>
+          <p class="section-note">根据客户最关心的问题快速定位，不需要每次把所有产品内容全部介绍一遍。</p>
+        </div>
+        <div class="table-shell">
+          <table>
+            <thead><tr><th>模块</th><th>唯一回答的问题</th><th>包含内容</th><th>核心证据</th><th>顾问落点</th></tr></thead>
+            <tbody>
+              <tr><td><span class="tag">目标规划</span></td><td>方向选得是否科学？专业课是否有人负责？</td><td>择校四步法、目标分数、数据库、研究生师资、试听匹配、专业课学管</td><td>院校专业数据、师资筛选、20 分钟以上试听、行课跟进</td><td>降低目标错配和专业课失控风险</td></tr>
+              <tr><td><span class="tag">教学提分</span></td><td>课程如何把知识转成分数？</td><td>650+ 全职师资、实考教研、四轮复习、七步教学、精选资料</td><td>100% 核心教师实考率与功底合格率；教研、授课、质检投入</td><td>证明不是堆课时，而是按考试规律提分</td></tr>
+              <tr><td><span class="tag">执行管理</span></td><td>孩子能否每天稳定完成计划？</td><td>7-11 时间管理、五大场景、手机管理、出勤、回放、4+2 服务</td><td>住营学管、专业课学管、助教、授课老师分工；9 阶段 51 服务点</td><td>把“有人管”讲清为“谁负责、怎么管”</td></tr>
+              <tr><td><span class="tag">测评反馈</span></td><td>问题能否及时发现并纠正？</td><td>入学测、日测、随堂测、阶段测、月考、联考、数据中台</td><td>160+ AI 词汇日测；9-11 月三轮全国联考；分层补弱和学习报告</td><td>用数据证明进步，让家长看见过程</td></tr>
+              <tr><td><span class="tag">环境状态</span></td><td>高强度备考状态能否长期稳定？</td><td>住学一体、作息、安保保洁、双人间、学习搭子</td><td>人少干扰少、作息更同步、休息与复盘空间更稳定</td><td>把房型从消费升级转为状态保障</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>顾问接待六步流程</h2>
+          <p class="section-note">面谈、电话和微信都按这条路径推进，先诊断需求，再讲价值、证据和成交方案。</p>
+        </div>
+        <div class="flow">
+          <article class="flow-step"><small>STEP 01</small><strong>问问题</strong><span>了解目标、基础、自律、专业课、住宿和预算。</span></article>
+          <article class="flow-step"><small>STEP 02</small><strong>讲总价值</strong><span>统一定位为半年备考保障系统。</span></article>
+          <article class="flow-step"><small>STEP 03</small><strong>选主模块</strong><span>根据最大顾虑，优先讲 1-2 个模块。</span></article>
+          <article class="flow-step"><small>STEP 04</small><strong>机制 + 证据</strong><span>先解释怎么做，再给数字和具体动作。</span></article>
+          <article class="flow-step"><small>STEP 05</small><strong>确认认可</strong><span>询问这是否解决了客户当前担心。</span></article>
+          <article class="flow-step"><small>STEP 06</small><strong>处理异议收口</strong><span>回到孩子结果、名额与下一步安排。</span></article>
+        </div>
+        <div class="usage-grid">
+          <article class="usage"><strong>3 分钟快讲</strong><span>总定位 + 客户最关心的 1 个模块 + 收口。用于电话初筛和微信语音。</span></article>
+          <article class="usage"><strong>10 分钟标准讲</strong><span>总定位 + 2-3 个重点模块 + 对应证据 + 异议处理。用于常规面谈。</span></article>
+          <article class="usage"><strong>深度面谈</strong><span>五模块诊断式展开，但每个信息只讲一次。用于高意向、顾虑较多的家庭。</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>五大核心卖点话术</h2>
+          <p class="section-note">点击客户正在关注的内容，右侧会显示可以直接讲的话术、具体做法和关键证据。</p>
+        </div>
+        <div class="module-layout">
+          <div class="module-tabs" id="moduleTabs"></div>
+          <article class="module-panel">
+            <div class="module-top">
+              <div>
+                <span class="tag" id="moduleWhen"></span>
+                <h3 id="moduleTitle"></h3>
+                <p class="module-summary" id="moduleSummary"></p>
+              </div>
+              <button class="btn primary" id="copyModule">复制本模块</button>
+            </div>
+            <div class="module-talk" id="moduleTalk"></div>
+            <h4 class="detail-title">执行机制</h4>
+            <div class="detail-list" id="moduleDetails"></div>
+            <h4 class="detail-title">硬证据</h4>
+            <div class="proof-row" id="moduleProofs"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>产品资料与关键数据</h2>
+          <p class="section-note">客户继续追问时，从这里展开详细机制和数据。平时不用全部讲，只讲与客户顾虑有关的内容。</p>
+        </div>
+        <div class="priority-banner"><strong>【顾问提示】</strong>先讲结论和客户收益，客户追问后再展开机制与数字。数字要讲清对应的作用，不要单独报数字。</div>
+        <div class="evidence-library">
+          <details class="evidence-group" open>
+            <summary>01 信任底座：品牌与组织能力 <span>回答“机构是否正规、稳定、可靠”</span></summary>
+            <div class="evidence-content">
+              <div class="table-shell">
+                <table>
+                  <thead><tr><th>业务逻辑</th><th>现状 / 痛点</th><th>对策与机制</th><th>关键数据 / 细节</th><th>顾问结论</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="key-label">重点</span>品牌信任</td><td>半年集训周期长，家长担心机构不稳定、流程不透明或存在隐形收费。</td><td>用长期服务、出版教研、政企项目与高校合作证明组织稳定性。</td><td>1993 年开始服务大学生群体；累计帮助全国 1000 多万大学生升学；发行 100 多种、5000 多万册考研出版物；联动团中央、教育部项目；与全国百余所高校开展就业、考研、四六级等合作。</td><td><strong>品牌不是用来“炫知名度”，而是降低家长的长期选择风险。</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="evidence-group">
+            <summary>02 目标规划与专业课保障 <span>回答“目标怎么定、专业课谁来管”</span></summary>
+            <div class="evidence-content">
+              <div class="table-shell">
+                <table>
+                  <thead><tr><th>环节</th><th>现状 / 痛点</th><th>对策</th><th>执行机制与业务细节</th><th>关键数据</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="key-label">重点</span>择校定标</td><td>院校专业选择盲目，缺少报录比、录取分数、考试内容与个人能力的综合评估。</td><td>采用择校择专四步法。</td><td>锚定专业 → 圈定院校 → 缩小范围 → 确定目标；结合本硕专业对照、专业通俗解释、招生数据汇总、专属大数据系统与 APP；支持营地线下面谈和线上择校。</td><td>四步法 + 多工具 + 线上线下双场景。</td></tr>
+                    <tr><td>专业课师资</td><td>老师难找、身份难核验、资料不全、教学表达不稳定。</td><td>全国师资库筛选与合作保障。</td><td>考察初试专业课成绩、身份、真题资料完整度、辅导经验、教学能力、沟通态度、表达能力和性格；从能力考核到正式签约保障持续稳定。</td><td>7 万+研究生师资储备；31 所分中心；均为硕士以上学历；专业课分数多在 120-130，历史匹配最高 143。</td></tr>
+                    <tr><td>试听匹配</td><td>学生担心老师风格不合适，付费后再更换成本高。</td><td>课前试听、师生双向匹配。</td><td>试听后再量身定制学习方案；由专业课学管持续跟进行课、资料、作业与复习进度。</td><td>20+ 分钟课前试听。</td></tr>
+                    <tr><td>平台承接</td><td>约课流程混乱、缺课后难补、学习记录不透明。</td><td>智能约课与云教室。</td><td>师生双向自主预约，流程系统化、规范化、可视化；课时自动记录；缺课、未听懂或考前复盘可回看。</td><td>课程一年内无限次回看。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="evidence-group">
+            <summary>03 教学提分：师资、四轮复习与资料 <span>回答“谁来教、如何真正提分”</span></summary>
+            <div class="evidence-content">
+              <div class="table-shell">
+                <table>
+                  <thead><tr><th>环节</th><th>现状 / 痛点</th><th>对策</th><th>执行机制与业务细节</th><th>关键数据</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="key-label">重点</span>师资质量</td><td>只讲学历无法证明老师懂考试，课堂质量可能依赖个人临场发挥。</td><td>实考 + 教研 + 授课 + 质检四层保障。</td><td>教师强制亲赴考场，把握命题变化和考场节奏；依托标准化七步教学，不依赖单一老师。</td><td>650 位全职教师；硕士研究生、985/211 或海外留学背景；核心教师实考率 100%、功底合格率 100%；年人均教研 1248 小时、授课 925 小时、质检 576 小时；每年近 5000 万用于招聘培养。</td></tr>
+                    <tr><td>四轮复习</td><td>二战常见问题：目标盲目、复习无规划、资料东拼西凑、前紧后松、状态焦虑且缺少自律与他律。</td><td>把半年拆成从知识到应试的四轮递进。</td><td>第一轮专项突破“学知识”；第二轮专项训练“会做题”；第三轮综合训练“会考试”；第四轮总结点睛“给预测”。覆盖阅读、大作文、新题型、政治主客观题、数学综合、套卷、模拟、带背带练与查漏补缺。</td><td>考前 3 个月全国校区同步模拟；四轮价值包括拉长周期、降低焦虑、提升效率、磨练实战心态。</td></tr>
+                    <tr><td>资料精选</td><td>题海量大但价值密度低，学生耗时多、提分效率低。</td><td>围绕高频考点、核心难点和判卷标准筛选资料。</td><td>英语结合真题语境讲词汇；政治用练习、真题与干扰项判断；写作结合考研判卷标准；数学强化阶段集中练熟练度。</td><td>英语每节约 70 词、课程约 1000 词；政治 200 题 + 16 年真题客观题 + 近 2000 个干扰项；数学强化 1200 题。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="evidence-group">
+            <summary>04 七步教学法：课堂质量完整链路 <span>回答“每堂课怎样确保学进去”</span></summary>
+            <div class="evidence-content">
+              <div class="table-shell">
+                <table>
+                  <thead><tr><th>步骤</th><th>要解决的问题</th><th>执行动作</th><th>关键标准 / 数据</th><th>结果</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="key-label">重点</span>1. 入学测</td><td>基础差异大，统一起点会造成听不懂或浪费时间。</td><td>初中、高中、四级、考研四段组卷；APP 测试、成绩报告与能力雷达图；任务细化到每周，由学管跟盯验收。</td><td>四部分各 25 分；≤25 为 D，26-50 为 C，51-75 为 B，>75 为 A；目标补足基础语法与 3000 词。</td><td>按基础分层，开课前补齐听懂正课的能力。</td></tr>
+                    <tr><td>2. 授新课</td><td>听课容易停留在“听懂”，难转化为会做题。</td><td>知识呈现、互动深化、讲练结合、精讲点拨；按分类、难度、考频讲解，结合真题训练。</td><td>通过复习、话题、问题或直接导入抓住注意力。</td><td>把知识转化为技能，掌握命题规律与拿分方法。</td></tr>
+                    <tr><td>3. 查落实</td><td>老师讲完但不知道学生是否真正吸收。</td><td>课中观察、课堂提问、课堂练习、课堂巡视、缺课调查；重点关注基础薄弱、基础优秀、走神和跟不上进度的学生。</td><td>检查笔记中的重难点、易错点和疑问点；无故缺课第一时间联系并督促回放，必要时联合教师面谈。</td><td>当堂发现状态问题和知识卡点。</td></tr>
+                    <tr><td>4. 补缺漏</td><td>发现问题后若不区分个性与共性，补弱效率低。</td><td>笔记补充、薄弱点再现、重难点讲解、易错点强调；个别辅导或整体强化。</td><td>抽查 3 人：1 人有问题视为个性问题；2-3 人有问题视为共性问题。</td><td>实现课堂内分层教学。</td></tr>
+                    <tr><td>5. 课后练</td><td>遗忘快，知识没有通过复习和练习固化。</td><td>背诵记忆、课后作业、打卡反馈和积分激励；学管检查完成情况。</td><td>词汇按 12 小时、1/2/4/7/15 天、1 个月共 7 次强化；每天背 50-80、复习 100 词；数学按 1/2/4 天三次强化。</td><td>利用遗忘规律提升长期记忆和熟练度。</td></tr>
+                    <tr><td>6. 阶段测</td><td>不知道阶段目标是否完成，调整方向缺少依据。</td><td>教学进度阶段测、日测、双周测、全国联合全真模拟。</td><td>基础阶段考单一知识点，强化阶段做初步综合，冲刺阶段对标考试；命题看信度、效度、难度、区分度。</td><td>检验效果、发现不足、调整计划、支持分层服务。</td></tr>
+                    <tr><td>7. 示结果</td><td>家长与学生只能凭感觉判断学习过程。</td><td>记录到课率、作业完成率和每次测试成绩；形成阶段报告并一对一面谈。</td><td>学习过程与结果持续留痕。</td><td>展示成长与问题，为个性化方案提供依据。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="evidence-group">
+            <summary>05 执行管理与服务保障 <span>回答“孩子能否每天稳定做到”</span></summary>
+            <div class="evidence-content">
+              <div class="table-shell">
+                <table>
+                  <thead><tr><th>环节</th><th>现状 / 痛点</th><th>对策</th><th>执行机制与业务细节</th><th>关键标准</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="key-label">重点</span>时间管理</td><td>有计划但执行中断；计划不适合自己时不会调整；惰性、手机和情绪影响效率。</td><td>用他律帮助形成稳定作息和学习习惯。</td><td>上午、中午、下午、晚上四个时间段管理；规律作息、学管强制督学；顾问需配置一个正面老生案例与一个自律弱放弃考研的反面案例。</td><td>原资料称“7-11 时间管理”，细则写“8-10 全天四个时间管理”，对外使用前应统一当地现行口径。</td></tr>
+                    <tr><td>五大场景</td><td>只上课、不管自习消化和测试，学习动作断裂。</td><td>住学一体，把上课、自习、消化、督学、测试、查漏、补缺连成闭环。</td><td>出勤跟盯与数据留存；日测/随堂测/阶段测/模拟测；周一至周五排课、周末休息消化；学习生活有序调节；每月家校反馈。</td><td>充分利用每日时间，同时保留消化与恢复空间。</td></tr>
+                    <tr><td>4+2 服务</td><td>一个老师兼顾全部事项，响应慢、责任不清。</td><td>多角色分工，主讲与辅导双线并行。</td><td>营地学管：督学伴学、日测阶段测、定期面谈；专业课学管：定制备考、行课跟盯；助教：叫早查寝、作息；授课教师：授课答疑作业指导；保安保洁：公共区域保障。</td><td>公共课学管全程住营、24 小时陪伴；9 大服务阶段、51 个服务要点。</td></tr>
+                    <tr><td>制度保障</td><td>课堂被手机打断；请假或没听懂后形成学习断档。</td><td>收手机制度 + 课程回放。</td><td>上课前统一收手机；新东方云教室用于补课、复盘和查漏补缺。</td><td>课程一年内可反复回看。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="evidence-group">
+            <summary>06 测评闭环与数据中台 <span>回答“如何发现问题、补弱并反馈”</span></summary>
+            <div class="evidence-content">
+              <div class="table-shell">
+                <table>
+                  <thead><tr><th>层级</th><th>现状 / 痛点</th><th>检测机制</th><th>考后动作 / 业务细节</th><th>关键数据</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="key-label">重点</span>入学诊断</td><td>基础不明，直接上课容易错配。</td><td>四段 100 分组卷并按 A/B/C/D 分层。</td><td>缺什么补什么，量身确定学习起点。</td><td>初中/高中/四级/考研各 25 分。</td></tr>
+                    <tr><td>日常诊断</td><td>日积月累的学习效果不可见。</td><td>AI 单词日测 + 每节课随堂测。</td><td>拍照上传、AI 自动批改、生成个人报告；课堂核心知识结合真题即时检查。</td><td>周一至周五高频测评，营期 160+ 次数据闭环。</td></tr>
+                    <tr><td>阶段验证</td><td>阶段目标是否完成缺少客观判断。</td><td>基础、强化、冲刺三阶段测评；按信度、效度、难度、区分度命题。</td><td>测试结果用于分层教学和动态调整计划。</td><td>不同阶段难度梯度递进。</td></tr>
+                    <tr><td>分层月考</td><td>只给总分，无法定位知识点和后续动作。</td><td>卷一普通院校、卷二重点院校、卷三顶尖院校；成绩分析系统。</td><td>≥80 正常推进并可升卷；60-79 查漏补缺、刷个性化测试；≤59 地毯式复习、整卷重做并考虑降卷；补弱须在下次月考前完成。</td><td>原文件 3 月样例：卷三通过率 65.38%、卷一 43.27%、卷二 44.1%。通过率口径为 ≥80 分人次 ÷ 参考人次。</td></tr>
+                    <tr><td>月考分析</td><td>无法判断参与度、整体教学与个人薄弱项。</td><td>试卷维度和知识能力维度分析。</td><td>查看参考人头、人头参考率、通过率；知识点总览、能力项总览和薄弱知识点可下钻。</td><td>参考人头=有得分的去重学员；人头参考率=参考人头÷学员总数。</td></tr>
+                    <tr><td>全国对标</td><td>校内成绩缺少全国位置感，考场心态训练不足。</td><td>全国联合全真模拟。</td><td>同一时间、同一套卷、全国排名，定位差距并磨练应试心态。</td><td>每年 9、10、11 月共 3 轮。</td></tr>
+                    <tr><td>数据中台</td><td>目标、进度、成绩与服务体验分散，家长看不清。</td><td>构筑学员服务信息中台。</td><td>目标院校/专业/各科目标分；各科出勤；行课进度；中心/全国排名、班级均分及差值；各科教师课次占比；NPS 满意度。</td><td>进度节点 30%、50%、80%、100%；六类核心信息持续可视。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="data-note"><strong>口径提示：</strong>月考通过率属于原 Excel 中的“3 月数据样例”，顾问使用时应标注为案例并核对最新数据；不得把历史样例表述为当前实时结果。</div>
+            </div>
+          </details>
+
+          <details class="evidence-group">
+            <summary>07 环境状态与双人间话术 <span>回答“住宿价值与预算异议”</span></summary>
+            <div class="evidence-content">
+              <div class="table-shell">
+                <table>
+                  <thead><tr><th>场景</th><th>客户痛点</th><th>核心结论</th><th>细节支撑</th><th>顾问表达边界</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="key-label">重点</span>价值建立</td><td>把双人间理解为单纯房型升级。</td><td><strong>双人间购买的是半年备考状态保障。</strong></td><td>人少干扰少、作息容易同步；晚上复盘和早上背书更自在；节奏相近的室友可成为学习搭子，互相监督与鼓励。</td><td>先讲学习状态，再讲房间条件。</td></tr>
+                    <tr><td>真实稀缺</td><td>担心销售制造焦虑。</td><td>只同步后台真实房态。</td><td>原话术场景为四人间已满、双人间剩余不多。</td><td>使用前必须核对实时房态，不得机械照搬“已满”。</td></tr>
+                    <tr><td>优惠异议</td><td>希望降价或获取优惠。</td><td>理解预算，再说明统一价格与环境价值。</td><td>原话术以“50 元差价”为示例，并承诺服务上多盯孩子。</td><td>价格、差价与服务承诺必须按当期政策核实，不得直接套用历史数字。</td></tr>
+                    <tr><td>四人间对比</td><td>认为四人间也能满足住宿。</td><td>不贬低四人间，客观说明双人间在安静和作息上的优势。</td><td>房型选择要回到孩子的敏感度、作息与专注需求。</td><td>避免制造虚假稀缺或绝对化承诺。</td></tr>
+                    <tr><td>超预算</td><td>住宿预算超过预期。</td><td>将投入放回每天休息、专注和半年持续状态中衡量。</td><td>强调住宿每天使用、直接影响第二天状态；可有可无的开销与核心状态保障应区别判断。</td><td>不承诺“住双人间必然提分”，只说明环境对状态的支持价值。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="objections">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>常见异议处理</h2>
+          <p class="section-note">先理解客户为什么犹豫，再调用对应卖点，用“理解顾虑—给出证据—回到孩子收益”回应。</p>
+        </div>
+        <div class="table-shell">
+          <table class="objection-table">
+            <thead><tr><th>客户表达</th><th>真实顾虑</th><th>调用模块</th><th>回应方向</th></tr></thead>
+            <tbody>
+              <tr><td>“孩子自己也能学”</td><td>不确定管理是否有额外价值</td><td>执行管理</td><td>认可主动性，再说明长周期执行、状态波动和问题闭环的价值。</td></tr>
+              <tr><td>“老师到底怎么样”</td><td>担心课堂质量和专业性</td><td>教学提分</td><td>不只讲学历，重点讲实考、教研、质检和标准化教学动作。</td></tr>
+              <tr><td>“怎么保证有效果”</td><td>担心交费后看不到变化</td><td>测评反馈</td><td>不承诺结果，讲清检测频次、考后分析、补弱动作与家长反馈。</td></tr>
+              <tr><td>“专业课怎么办”</td><td>担心目标、师资和资料不匹配</td><td>目标规划</td><td>讲择校四步法、师资筛选、试听匹配和专业课学管跟进。</td></tr>
+              <tr><td>“双人间太贵”</td><td>认为住宿只是额外消费</td><td>环境状态</td><td>先理解预算，再将差价放回半年休息、专注和持续状态中衡量。</td></tr>
+              <tr><td>“我再比较一下”</td><td>价值尚未形成明确判断标准</td><td>总框架</td><td>请客户按目标、教学、执行、反馈、状态五项比较，而不是只比较价格。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="scripts">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>成交场景话术</h2>
+          <p class="section-note">按实际沟通场景直接选择，支持一键复制到微信或钉钉。</p>
+        </div>
+        <div class="script-layout">
+          <div class="script-tabs" id="scriptTabs"></div>
+          <article class="script-card">
+            <h3 id="scriptTitle"></h3>
+            <p class="purpose" id="scriptPurpose"></p>
+            <div class="quote" id="scriptText"></div>
+            <div class="copy-row">
+              <button class="btn primary" id="copyScript">复制当前话术</button>
+              <button class="btn" id="nextScript">下一条</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>半年集训营顾问销售工具 · 面谈、电话、微信均可使用</footer>
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const modules = [
+      {
+        id: "target",
+        title: "目标规划",
+        when: "适用：目标不清 / 担心专业课",
+        summary: "客户目标不清或担心专业课时，重点讲择校定标、师资匹配和专业课持续跟进。",
+        talk: "家长，考研第一步不是立刻堆学习时间，而是把目标选准。我们会先结合孩子基础、专业、地区和就业诉求做择校择专，再把目标院校需要的公共课与专业课分数反推出来。专业课不是临时找人带，而是经过师资筛选、课前试听和双向匹配，由专业课学管持续跟进进度。",
+        details: [
+          ["科学定标", "按锚定专业、圈定院校、缩小范围、确定目标四步推进，避免目标过高或过低。"],
+          ["数据判断", "结合报录比、复试线、录取分数、考试内容和参考书目评估匹配度。"],
+          ["师资匹配", "研究生师资经过专业成绩、身份、资料、教学与表达能力筛选。"],
+          ["持续跟进", "课前试听确认匹配，课后由专业课学管跟进行课、资料、作业和复习进度。"]
+        ],
+        proofs: [["四步法", "目标从模糊想法变成可执行路径"], ["20+分钟", "专业课课前试听与双向匹配"], ["专人负责", "专业课学管持续看进度"]]
+      },
+      {
+        id: "teaching",
+        title: "教学提分",
+        when: "适用：追问老师 / 课程 / 提分",
+        summary: "客户追问老师、课程和提分效果时，重点讲师资标准、四轮复习、七步教学和精选资料。",
+        talk: "家长，我们讲教学好，不只是说老师学历高，而是看老师是否懂考试、课程是否有节奏、课堂效果是否能落实。公共课老师通过实考、教研和质检保持对考试的理解；半年复习按四轮递进，从学知识到会做题、会考试；每堂课再用七步教学检查孩子是否真正吸收。",
+        details: [
+          ["师资标准", "全职师资、核心教师实考、持续教研与课程质检，降低课堂依赖个人发挥的风险。"],
+          ["四轮复习", "专项突破、专项训练、综合训练、总结点睛，阶段任务清楚。"],
+          ["七步教学", "入学测、授新课、查落实、补缺漏、课后练、阶段测、示结果。"],
+          ["资料精选", "英语、政治、数学等围绕真题、高频考点和判卷标准训练，减少无效题海。"]
+        ],
+        proofs: [["650+", "全国考研全职教师"], ["100%", "核心教师实考率与功底合格率"], ["1248h", "年人均教研投入；另有授课与质检"]]
+      },
+      {
+        id: "execution",
+        title: "执行管理",
+        when: "适用：自律弱 / 手机多 / 计划难坚持",
+        summary: "客户担心孩子不自律、手机多或计划难坚持时，重点讲时间管理、场景跟盯和多角色服务。",
+        talk: "很多孩子不是不知道该学什么，而是计划很难持续执行。营地把一天拆成清晰节奏，上课、自习、消化、测试都有安排；出勤、手机、作息和晚间查寝都有管理。更重要的是，不是一个老师顺便管全部，而是营地学管、专业课学管、助教和授课老师分工负责。",
+        details: [
+          ["时间管理", "从早到晚安排上课、自习、消化、复盘和休息，减少每天重新做决定的内耗。"],
+          ["场景管理", "课程出勤、自习出勤、日常巡查、手机管理、晚间查寝等形成连续跟盯。"],
+          ["角色分工", "营地学管抓学习落实，专业课学管抓专业课，助教抓作息，授课老师抓课堂效果。"],
+          ["断档补救", "请假或知识点未听懂时，可通过云教室回放补课和复盘。"]
+        ],
+        proofs: [["4+2", "多角色分工协作的服务模式"], ["9阶段", "覆盖完整学习旅程"], ["51项", "服务要点细化到具体动作"]]
+      },
+      {
+        id: "feedback",
+        title: "测评反馈",
+        when: "适用：担心效果 / 想看学习变化",
+        summary: "客户担心学习效果看不见时，重点讲高频测试、成绩分析、分层补弱和家校反馈。",
+        talk: "我们的测试不是考完给一个分数就结束，而是一套学习质量保障系统。入学测先定位基础，日测和随堂测检查每天吸收，阶段测和月考验证阶段结果，全国联考再做横向对标。关键在考后：分析薄弱点、安排补弱、跟踪下一次变化，并把过程反馈给家长。",
+        details: [
+          ["入学分层", "按基础组卷并分层，先补齐听懂正课所需的基础。"],
+          ["日常检测", "AI 单词日测、随堂练习及时发现当天未吸收的知识。"],
+          ["阶段纠偏", "基础、强化、冲刺阶段测评与月考后，根据结果分层跟踪。"],
+          ["结果可视", "目标、出勤、进度、成绩、排名和满意度进入信息中台，阶段性同步家长。"]
+        ],
+        proofs: [["160+", "AI 词汇日测数据闭环"], ["3轮", "9-11 月全国联合全真模拟"], ["3档", "月考后按表现分层补弱"]]
+      },
+      {
+        id: "environment",
+        title: "环境状态",
+        when: "适用：住宿选择 / 双人间价格异议",
+        summary: "客户关注住宿或双人间价格时，重点讲安静、作息同步、学习搭子和半年状态保障。",
+        talk: "家长，住宿不是集训营的附属项，因为孩子每天的休息和第二天学习状态都从这里开始。双人间的价值不只是房间人数少，而是干扰更少、作息更容易同步，晚上复盘和早上背书更自在。两个节奏相近的孩子还容易形成学习搭子，互相监督和鼓励。",
+        details: [
+          ["住学一体", "学习与生活在同一营地，减少通勤和外部环境变化带来的时间损耗。"],
+          ["安静专注", "人数更少、生活干扰更少，有利于稳定休息和恢复。"],
+          ["作息同步", "早起、午休、晚间复盘更容易协调，减少多人住宿中的节奏冲突。"],
+          ["学习支持", "合适的室友可形成学习搭子，在长周期备考中互相提醒和鼓励。"]
+        ],
+        proofs: [["少干扰", "把精力留给学习与休息"], ["稳作息", "降低长期状态波动"], ["有同伴", "减少一个人备考的消耗感"]]
+      }
+    ];
+
+    const scripts = [
+      {
+        id: "open",
+        title: "标准开场",
+        purpose: "第一次介绍时先建立整体认知，不展开堆卖点。",
+        text: "家长，半年集训营不是简单多上几节课，而是把孩子备考中最容易失控的五件事一起管起来：目标有没有选准、课程能不能提分、计划能不能坚持、问题能不能及时发现、状态能不能长期稳定。\n\n我先了解一下，您现在最担心孩子哪一块？我重点把对应的做法给您讲清楚。"
+      },
+      {
+        id: "parent",
+        title: "家长关注过程",
+        purpose: "用于家长担心孩子自律和学习过程看不见。",
+        text: "您担心的其实不只是有没有课，而是孩子能不能持续学进去。营地会把每天的上课、自习、作息和测试串起来，多角色分工跟进；出勤、作业、测评和阶段变化也会形成记录。这样孩子不是一个人硬扛，您也不用只凭一句“我在学”判断状态。"
+      },
+      {
+        id: "teacher",
+        title: "追问老师效果",
+        purpose: "用于客户集中追问师资和教学质量。",
+        text: "判断老师不能只看学历，还要看是否真正懂考试、有没有稳定教学标准。我们的核心教师强调实考，持续进行教研和课程质检；课程按四轮复习推进，每堂课再通过七步教学查落实。这样教学质量不是靠某位老师临场发挥，而是有完整机制支撑。"
+      },
+      {
+        id: "student",
+        title: "学生觉得能自学",
+        purpose: "认可学生主动性，同时说明体系的额外价值。",
+        text: "你愿意自己学是优势，集训营也不是替你努力。它真正帮你的是减少反复规划和自我拉扯：目标有人一起校准，每天节奏有人协助稳定，测试能及时告诉你哪里没学会。你把精力放在学习本身，体系负责让方向和节奏少走弯路。"
+      },
+      {
+        id: "room",
+        title: "双人间价值",
+        purpose: "把住宿选择从房型差异转为状态保障。",
+        text: "双人间不是单纯住宿升级，它影响的是孩子半年里每天的状态。人少、干扰少，作息更容易同步；晚上复盘和早上背书也更自在。如果两个人节奏接近，还能互相监督和鼓励。预算最终买到的不是多一点空间，而是更稳定的休息与专注。"
+      },
+      {
+        id: "price",
+        title: "价格与比较",
+        purpose: "客户比较价格或表示再考虑时，重建判断标准。",
+        text: "您考虑预算很正常。建议比较时不要只看课程数量或总价，可以按五项判断：目标是否有人规划、教学是否有标准、执行是否有人跟、效果是否有数据、状态是否有保障。最后看哪套方案能真正减少孩子半年备考中的失控风险，再判断投入是否值得。"
+      },
+      {
+        id: "close",
+        title: "确认与收口",
+        purpose: "客户已基本认可时，确认顾虑并推进下一步。",
+        text: "刚才您最担心的是孩子的执行和专业课，我们已经分别把管理方式、人员分工和专业课匹配讲清楚了。您看这两点是否基本解决了您的顾虑？如果方向认可，下一步我们就结合孩子基础确认目标和班型，同时把当前可选名额与房型落实下来。"
+      }
+    ];
+
+    const moduleTabs = document.getElementById("moduleTabs");
+    const scriptTabs = document.getElementById("scriptTabs");
+    const toast = document.getElementById("toast");
+    let currentModule = modules[0].id;
+    let currentScript = scripts[0].id;
+
+    function showToast() {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1200);
+    }
+
+    function renderModule(id) {
+      currentModule = id;
+      const item = modules.find(module => module.id === id);
+      document.getElementById("moduleWhen").textContent = item.when;
+      document.getElementById("moduleTitle").textContent = item.title;
+      document.getElementById("moduleSummary").textContent = item.summary;
+      document.getElementById("moduleTalk").textContent = item.talk;
+      document.getElementById("moduleDetails").innerHTML = item.details.map(detail => "<div class='detail'><strong>" + detail[0] + "</strong><span>" + detail[1] + "</span></div>").join("");
+      document.getElementById("moduleProofs").innerHTML = item.proofs.map(proof => "<div class='proof'><b>" + proof[0] + "</b><span>" + proof[1] + "</span></div>").join("");
+      document.querySelectorAll(".module-tab").forEach(button => button.classList.toggle("active", button.dataset.id === id));
+    }
+
+    function renderScript(id) {
+      currentScript = id;
+      const item = scripts.find(script => script.id === id);
+      document.getElementById("scriptTitle").textContent = item.title;
+      document.getElementById("scriptPurpose").textContent = item.purpose;
+      document.getElementById("scriptText").textContent = item.text;
+      document.querySelectorAll(".script-tab").forEach(button => button.classList.toggle("active", button.dataset.id === id));
+    }
+
+    moduleTabs.innerHTML = modules.map((item, index) => "<button class='module-tab' data-id='" + item.id + "'><span>" + item.title + "</span><small>0" + (index + 1) + "</small></button>").join("");
+    scriptTabs.innerHTML = scripts.map(item => "<button class='script-tab' data-id='" + item.id + "'>" + item.title + "</button>").join("");
+
+    moduleTabs.addEventListener("click", event => {
+      const button = event.target.closest(".module-tab");
+      if (button) renderModule(button.dataset.id);
+    });
+    scriptTabs.addEventListener("click", event => {
+      const button = event.target.closest(".script-tab");
+      if (button) renderScript(button.dataset.id);
+    });
+    document.getElementById("copyModule").addEventListener("click", async () => {
+      const item = modules.find(module => module.id === currentModule);
+      const details = item.details.map(detail => detail[0] + "：" + detail[1]).join("\n");
+      const proofs = item.proofs.map(proof => proof[0] + "：" + proof[1]).join("\n");
+      await navigator.clipboard.writeText(item.title + "\n" + item.when + "\n\n核心话术：\n" + item.talk + "\n\n执行机制：\n" + details + "\n\n硬证据：\n" + proofs);
+      showToast();
+    });
+    document.getElementById("copyScript").addEventListener("click", async () => {
+      const item = scripts.find(script => script.id === currentScript);
+      await navigator.clipboard.writeText(item.title + "\n" + item.text);
+      showToast();
+    });
+    document.getElementById("nextScript").addEventListener("click", () => {
+      const index = scripts.findIndex(script => script.id === currentScript);
+      renderScript(scripts[(index + 1) % scripts.length].id);
+    });
+
+    renderModule(currentModule);
+    renderScript(currentScript);
+  </script>
+</body>
+</html>
